@@ -10,25 +10,19 @@ from pydantic_settings import (
 class Postgres(BaseSettings):
     host: str = Field("127.0.0.1", env="POSTGRES_HOST")
     port: int = Field(5432, env="POSTGRES_PORT")
-    user: str = Field("warehouse", env="POSTGRES_USER")
-    password: str = Field("warehouse", env="POSTGRES_PASSWORD")
-    database: str = Field("warehouse", env="POSTGRES_DB")
+    user: str = Field("myuser", env="POSTGRES_USER")
+    password: str = Field("mypassword", env="POSTGRES_PASSWORD")
+    database: str = Field("mydatabase", env="POSTGRES_DB")
+    pool_min_size: int | None = Field(None, env="POSTGRES_POOL_MIN_SIZE")
+    pool_max_size: int | None = Field(None, env="POSTGRES_POOL_MAX_SIZE")
 
     @property
     def uri(self) -> str:
         return f"postgres://{self.user}:{self.password}@{self.host}:{self.port}/{self.database}"
 
 
-class Redis(BaseSettings):
-    host: str = Field("127.0.0.1", env="REDIS_HOST")
-    port: int = Field(6379, env="REDIS_PORT")
-
-    @property
-    def uri(self) -> str:
-        return f"redis://{self.host}:{self.port}"
-
-
 class API(BaseSettings):
+    debug: bool = Field(False, env="DEBUG")
     log_level: str = Field("info", env="LOG_LEVEL")
     host: str = Field("0.0.0.0", env="API_HOST")
     port: int = Field(5000, env="PORT")
@@ -62,7 +56,6 @@ class Tortoise(BaseSettings):
 class Settings(BaseSettings):
     api: API = API()
     postgres: Postgres = Postgres()
-    redis: Redis = Redis()
     tortoise: Tortoise = Tortoise()
 
     model_config = SettingsConfigDict(case_sensitive=False)

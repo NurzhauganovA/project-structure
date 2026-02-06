@@ -7,7 +7,7 @@ from typing import (
 )
 from urllib.parse import parse_qs
 
-from api.core.logging import (
+from warehouse.api.core.logging import (
     body_to_dict,
     censore_fields,
     get_log_headers,
